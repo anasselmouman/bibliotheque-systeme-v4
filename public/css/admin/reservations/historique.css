@@ -1,0 +1,290 @@
+.history-reservations {
+    padding: 1.5rem;
+}
+
+.filter-section {
+    padding: 1rem 1.5rem;
+    background: var(--light-bg);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.filter-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.filter-options {
+    display: flex;
+    gap: 1.5rem;
+    background: white;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.filter-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.filter-checkbox:hover {
+    background: var(--hover-bg);
+}
+
+.filter-checkbox input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    border-radius: 4px;
+    transition: all 0.2s ease;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+}
+
+.filter-checkbox input[type="checkbox"]:checked {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.filter-checkbox input[type="checkbox"]:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+}
+
+#filter-rejete:checked {
+    background: #c62828 !important;
+    border-color: #c62828 !important;
+}
+
+#filter-retourne:checked {
+    background: #2e7d32 !important;
+    border-color: #2e7d32 !important;
+}
+
+.filter-checkbox:hover input[type="checkbox"] {
+    border-color: var(--primary-color);
+}
+
+#filter-rejete:hover:not(:checked) {
+    border-color: #c62828 !important;
+}
+
+#filter-retourne:hover:not(:checked) {
+    border-color: #2e7d32 !important;
+}
+
+.filter-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-color);
+    transition: color 0.2s ease;
+}
+
+.filter-checkbox:hover .filter-label {
+    color: var(--primary-color);
+}
+
+#filter-rejete:checked + .filter-label {
+    color: #c62828;
+}
+
+#filter-retourne:checked + .filter-label {
+    color: #2e7d32;
+}
+
+.reservations-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.reservations-table {
+    display: flex;
+    flex-direction: column;
+}
+
+.table-header {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr 1.5fr;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--light-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.header-cell {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.table-row {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr 1.5fr;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease;
+}
+
+.table-row:last-child {
+    border-bottom: none;
+}
+
+.table-row:hover {
+    background-color: var(--hover-bg);
+}
+
+.table-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.document-info, .user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.document-link, .user-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.document-link:hover, .user-link:hover {
+    color: var(--primary-color);
+}
+
+.document-code, .user-code {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.document-title, .user-name {
+    font-size: 1rem;
+    color: var(--text-color);
+}
+
+.document-inv {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #6f42c1;
+}
+
+.document-link:hover .document-inv {
+    color: #6f42c1;
+}
+
+.type-badge, .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.type-badge {
+    background: var(--light-bg);
+    color: var(--text-color);
+}
+
+.type-etudiant {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.type-employe {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.type-admin {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.status-badge {
+    background: var(--light-bg);
+    color: var(--text-color);
+}
+
+.status-retourne {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.status-rejete {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.dates-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.date-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--text-color);
+}
+
+.date-row i {
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.empty-state i {
+    font-size: 2.5rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin: 0;
+} 
