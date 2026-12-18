@@ -5,7 +5,7 @@
 <h1 align="center">📚 Bibliothèque ENS — Système de Gestion de Bibliothèque (V.4)</h1>
 
 <p align="center">
-  Application web de gestion du fonds documentaire, des usagers et des réservations / emprunts de la bibliothèque de l'École Normale Supérieure.
+  Application web de gestion du fonds documentaire, des usagers et des réservations / emprunts de la bibliothèque de l'<strong>École Normale Supérieure de Fès</strong>.
 </p>
 
 <p align="center">
@@ -14,6 +14,11 @@
   <img src="https://img.shields.io/badge/MySQL-Triggers%20%26%20Events-4479A1?logo=mysql&logoColor=white" alt="MySQL">
   <img src="https://img.shields.io/badge/Blade-Templates-F05340" alt="Blade">
   <img src="https://img.shields.io/badge/Licence-MIT-green" alt="MIT">
+</p>
+
+<p align="center">
+  <img src="docs/images/screenshots/02-admin-dashboard.jpg" alt="Tableau de bord administrateur" width="49%">
+  <img src="docs/images/screenshots/14-user-catalogue.jpg" alt="Catalogue côté usager" width="49%">
 </p>
 
 ---
@@ -26,17 +31,21 @@
 4. [Fonctionnalités](#-fonctionnalités)
    - [Espace administrateur](#️-espace-administrateur)
    - [Espace usager (étudiant / employé)](#-espace-usager-étudiant--employé)
-5. [Cycle de vie d'une réservation](#-cycle-de-vie-dune-réservation)
-6. [Modèle de données](#️-modèle-de-données)
-7. [Automatisations côté base de données](#️-automatisations-côté-base-de-données)
-8. [Architecture technique](#️-architecture-technique)
-9. [Structure du projet](#-structure-du-projet)
-10. [Installation et configuration](#-installation-et-configuration)
-11. [Comptes de démonstration](#-comptes-de-démonstration)
-12. [Liste des routes](#️-liste-des-routes)
-13. [Sécurité](#-sécurité)
-14. [Pistes d'amélioration](#-pistes-damélioration)
-15. [Licence](#-licence)
+5. [Aperçu de l'application](#-aperçu-de-lapplication)
+6. [Cycle de vie d'une réservation](#-cycle-de-vie-dune-réservation)
+7. [Conception UML](#-conception-uml)
+8. [Modèle de données](#️-modèle-de-données)
+9. [Automatisations côté base de données](#️-automatisations-côté-base-de-données)
+10. [Architecture technique](#️-architecture-technique)
+11. [Structure du projet](#-structure-du-projet)
+12. [Installation et configuration](#-installation-et-configuration)
+13. [Comptes de démonstration](#-comptes-de-démonstration)
+14. [Liste des routes](#️-liste-des-routes)
+15. [Sécurité](#-sécurité)
+16. [Tests et difficultés rencontrées](#-tests-et-difficultés-rencontrées)
+17. [Pistes d'amélioration](#-pistes-damélioration)
+18. [Auteur et contexte de réalisation](#-auteur-et-contexte-de-réalisation)
+19. [Licence](#-licence)
 
 ---
 
@@ -44,10 +53,22 @@
 
 **Bibliothèque ENS** est une application web développée avec le framework **Laravel 6** qui permet de **numériser et centraliser la gestion d'une bibliothèque universitaire**.
 
-Elle remplace la gestion manuelle (registres papier, fiches d'emprunt) par une plateforme unique où :
+### Contexte
+
+À l'**École Normale Supérieure de Fès**, la bibliothèque est une ressource essentielle pour les étudiants, les enseignants et le personnel. Sa gestion se faisait jusque-là **manuellement**, avec des registres papier ou de simples fichiers Excel, ce qui posait plusieurs problèmes :
+
+- ⏱️ **perte de temps** lors de la recherche ou du prêt d'un livre ;
+- ❌ **risque d'erreurs** dans l'enregistrement des réservations et des retours ;
+- 📦 **difficulté à suivre le stock réel** des ouvrages disponibles.
+
+### La solution
+
+L'application remplace cette gestion manuelle par une plateforme unique où :
 
 - les **bibliothécaires (administrateurs)** gèrent le catalogue des documents, leurs exemplaires physiques, les comptes des usagers et le traitement des demandes de réservation ;
 - les **étudiants** et les **employés** consultent le catalogue en ligne, vérifient la disponibilité des documents, les réservent à distance et suivent l'historique de leurs emprunts.
+
+**Public cible :** les étudiants de l'ENS Fès, les employés et enseignants de l'établissement, ainsi que les administrateurs chargés de la bibliothèque.
 
 L'application est entièrement en **français** et s'appuie sur une base de données **MySQL** enrichie de **triggers** et d'un **événement planifié** qui garantissent automatiquement la cohérence des stocks et des réservations.
 
@@ -130,6 +151,7 @@ Interface organisée en **trois onglets** :
 
 - **Filtres** : par code utilisateur, code document, numéro d'inventaire et **intervalle de dates**.
 - **Page de détail** d'une réservation affichant l'usager, le document et la liste des exemplaires disponibles à attribuer.
+- **Repérage des retards** : dans l'onglet « Empruntés », le bouton de retour passe au **rouge** lorsqu'un document est emprunté depuis **plus de 7 jours**.
 
 ---
 
@@ -152,6 +174,47 @@ Suivi personnel organisé en trois onglets :
 - **En attente** — avec possibilité d'**annuler** la réservation ;
 - **Empruntés** — documents actuellement en possession de l'usager ;
 - **Historique** — documents retournés ou réservations rejetées.
+
+---
+
+## 📸 Aperçu de l'application
+
+### Connexion
+
+<p align="center">
+  <img src="docs/images/screenshots/01-connexion.jpg" alt="Page de connexion" width="80%">
+</p>
+
+### 🛡️ Espace administrateur
+
+| Tableau de bord | Liste des utilisateurs |
+|:---:|:---:|
+| <img src="docs/images/screenshots/02-admin-dashboard.jpg" alt="Tableau de bord"> | <img src="docs/images/screenshots/03-admin-utilisateurs.jpg" alt="Liste des utilisateurs"> |
+| **Fiche d'un utilisateur** | **Ajout d'un utilisateur** |
+| <img src="docs/images/screenshots/04-admin-utilisateur-detail.jpg" alt="Détails d'un utilisateur"> | <img src="docs/images/screenshots/05-admin-ajout-utilisateur.jpg" alt="Formulaire d'ajout d'utilisateur"> |
+| **Catalogue des documents** | **Choix du domaine avant l'ajout** |
+| <img src="docs/images/screenshots/06-admin-documents.jpg" alt="Liste des documents"> | <img src="docs/images/screenshots/07-admin-choix-domaine.jpg" alt="Choix du domaine"> |
+| **Ajout d'un document** | **Fiche document (couverture et exemplaires)** |
+| <img src="docs/images/screenshots/08-admin-ajout-document.jpg" alt="Formulaire d'ajout de document"> | <img src="docs/images/screenshots/09-admin-document-detail.jpg" alt="Détails du document"> |
+| **Réservations en attente** | **Confirmation avec choix de l'exemplaire** |
+| <img src="docs/images/screenshots/10-admin-reservations-attente.jpg" alt="Réservations en attente"> | <img src="docs/images/screenshots/11-admin-confirmer-reservation.jpg" alt="Confirmer ou rejeter une réservation"> |
+| **Documents empruntés (retards en rouge)** | **Historique des réservations** |
+| <img src="docs/images/screenshots/12-admin-reservations-empruntes.jpg" alt="Documents empruntés"> | <img src="docs/images/screenshots/13-admin-reservations-historique.jpg" alt="Historique"> |
+
+### 🎓 Espace usager
+
+| Catalogue des livres | Résultats de recherche |
+|:---:|:---:|
+| <img src="docs/images/screenshots/14-user-catalogue.jpg" alt="Catalogue usager"> | <img src="docs/images/screenshots/15-user-recherche.jpg" alt="Recherche"> |
+| **Navigation par domaine** | **Filtres par type et thème** |
+| <img src="docs/images/screenshots/16-user-domaines.jpg" alt="Domaines"> | <img src="docs/images/screenshots/17-user-filtres-domaine.jpg" alt="Filtres par domaine"> |
+
+<p align="center"><strong>Mes réservations</strong></p>
+<p align="center">
+  <img src="docs/images/screenshots/18-user-mes-reservations.jpg" alt="Mes réservations" width="80%">
+</p>
+
+> ℹ️ Lorsqu'un document n'a pas de couverture, une **image par défaut** est affichée.
 
 ---
 
@@ -179,6 +242,30 @@ Suivi personnel organisé en trois onglets :
  │ exemplaire → 🟢  │
  └──────────────────┘
 ```
+
+---
+
+## 📐 Conception UML
+
+La conception s'appuie sur une analyse fonctionnelle (besoins des usagers et des administrateurs) traduite en diagrammes UML et en modèle de données relationnel.
+
+### Diagramme de cas d'utilisation
+
+<p align="center">
+  <img src="docs/images/diagrammes/cas-utilisation.png" alt="Diagramme de cas d'utilisation" width="60%">
+</p>
+
+### Diagramme de classes
+
+<p align="center">
+  <img src="docs/images/diagrammes/diagramme-classes.png" alt="Diagramme de classes">
+</p>
+
+### Modèle conceptuel de données (MCD)
+
+<p align="center">
+  <img src="docs/images/diagrammes/mcd.png" alt="MCD de la base de données">
+</p>
 
 ---
 
@@ -267,6 +354,16 @@ Une partie de la logique métier est déportée dans MySQL pour garantir l'inté
 | Authentification | Guard `session` Laravel avec le modèle personnalisé `App\Utilisateur` (mot de passe haché avec `bcrypt`) |
 | Autorisation | Middleware personnalisé `AdminMiddleware` (alias `admin`) |
 
+### Contraintes techniques respectées
+
+- Système **sécurisé** : authentification et gestion des rôles.
+- Interface **simple et intuitive**, compatible avec les navigateurs modernes.
+- Code organisé selon l'architecture **MVC** de Laravel :
+  - **Modèle** : gestion des données (utilisateurs, documents, réservations…) ;
+  - **Vue** : affichage dynamique des pages (formulaires, listes…) ;
+  - **Contrôleur** : réception des requêtes, logique métier et envoi des résultats aux vues.
+- Base de données **normalisée**, garantissant l'intégrité des relations entre utilisateurs, réservations, documents et exemplaires.
+
 ### Principaux composants
 
 - **Contrôleurs Admin** (`app/Http/Controllers/Admin/`) : `AdminController`, `UtilisateurController`, `EtudiantController`, `EmployeController`, `DocumentController`, `DomaineController`, `ExemplaireController`, `ReserveController`.
@@ -292,6 +389,7 @@ bibliotheque-systeme V.4/
 │   ├── Utilisateur.php, Document.php, Exemplaire.php, Reserve.php, ...  # Modèles
 │   └── Providers/
 ├── config/auth.php             # Provider d'authentification → App\Utilisateur
+├── docs/images/                # Captures d'écran et diagrammes UML du README
 ├── database/
 │   ├── migrations/             # Schéma, triggers et événement planifié
 │   ├── seeds/                  # Données de référence et comptes de démonstration
@@ -477,6 +575,32 @@ Toute autre URL renvoie la **page 404 personnalisée**.
 
 ---
 
+## 🧪 Tests et difficultés rencontrées
+
+### Méthodologie de test
+
+Les tests ont été réalisés **manuellement**, en se mettant à la place de chaque type d'utilisateur (administrateur, étudiant, employé) :
+
+- ✅ navigation entre les pages ;
+- ✅ logique de réservation : réserver, annuler, emprunter, retourner ;
+- ✅ ajout, modification et suppression de documents ;
+- ✅ vérification des rôles et des autorisations d'accès ;
+- ✅ cohérence des enregistrements et respect des relations en base de données.
+
+**Résultat :** tous les modules sont opérationnels, sans erreur critique côté interface ni côté base de données.
+
+### Difficultés et solutions
+
+| Difficulté | Solution apportée |
+|---|---|
+| **Séparation des droits d'accès** : certains usagers pouvaient atteindre des pages qui ne leur étaient pas destinées | Création du middleware `admin` et conditions dans les vues pour afficher ou masquer certains éléments |
+| **Choix de l'exemplaire à prêter** lors de la validation d'une réservation | Ajout d'un champ `disponible` dans `exemplaires`, mis à jour automatiquement (triggers) à l'emprunt et au retour |
+| **Requêtes complexes** (utilisateur, document, exemplaire, état) difficiles à lire et à tester | Utilisation des **relations Eloquent** pour simplifier l'accès aux données |
+| **Compatibilité avec Laravel 6** de certaines bibliothèques récentes | Recherche d'alternatives adaptées ou de packages maintenus pour cette version |
+| **Classement hiérarchique** des documents | Deux tables liées, `domaines` et `themes`, avec une interface de navigation dynamique |
+
+---
+
 ## 🧩 Pistes d'amélioration
 
 - Limiter le nombre de réservations / emprunts simultanés par usager.
@@ -487,6 +611,25 @@ Toute autre URL renvoie la **page 404 personnalisée**.
 - Unifier le chemin de stockage des couvertures (`images/` vs `images/books/`) dans tous les écrans usager.
 - Supprimer les modèles hérités non utilisés (`app/Models/Book.php`, `app/Models/Borrowing.php`).
 - Ajouter des tests automatisés (PHPUnit) sur le cycle de réservation.
+
+---
+
+## 👤 Auteur et contexte de réalisation
+
+Ce projet a été réalisé dans le cadre d'un **stage de fin de formation** à l'**OFPPT** (Office de la Formation Professionnelle et de la Promotion du Travail).
+
+| | |
+|---|---|
+| **Réalisé par** | Anass El-Mouman |
+| **Filière** | Développement digital, option **Web Full-Stack** |
+| **Lieu du stage** | École Normale Supérieure de Fès |
+| **Période** | Du 1er avril au 1er mai 2025 |
+| **Année de formation** | 2024 – 2025 |
+| **Encadrant** | M. Halim Mohammed |
+| **Suivi par** | M. Qassi Mohamed |
+| **Outils** | Visual Studio Code, Google Chrome, MySQL |
+
+Ce projet a permis de mettre en pratique la modélisation UML, la structuration d'un projet Laravel en MVC, la gestion des droits d'accès et de la logique métier, ainsi que le développement d'une interface fluide et intuitive.
 
 ---
 
